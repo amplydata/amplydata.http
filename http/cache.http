@@ -1,0 +1,3 @@
+### Limpar cache da API
+GET {{baseUrl}}/v1/cache/clear
+Accept: text/plain

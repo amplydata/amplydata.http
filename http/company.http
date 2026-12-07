@@ -11,13 +11,13 @@ Content-Type: application/json
 token: {{token}}
 
 ### Obter empresa por ID
-GET {{baseUrl}}/v1/company/cd80ec7594c6ed430d17fb
+GET {{baseUrl}}/v1/company/{{idCompany}}
 Accept: application/json
 Content-Type: application/json
 token: {{token}}
 
 ### Obter empresa por documento
-GET {{baseUrl}}/v1/company/document/29.476.788/0001-99
+GET {{baseUrl}}/v1/company/document/{{companyDocument}}
 Accept: application/json
 Content-Type: application/json
 token: {{token}}

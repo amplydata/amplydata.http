@@ -15,6 +15,7 @@ Configure o ambiente em `http/http-client.private.env.json`, que é ignorado pel
     "idAccount": "id-da-conta",
     "idCompany": "id-da-empresa",
     "idDashboard": "main",
+    "idDashboardChart": "id-do-grafico",
     "idProfile": 1,
     "accountEmail": "conta-de-teste@example.com",
     "companyDocument": "12345678000190",
@@ -28,9 +29,11 @@ Selecione o ambiente no cliente HTTP e execute **Autenticar** em [auth.http](htt
 
 Preencha os IDs com os registros retornados pelas listagens. Mantenha `idProfile` como número e `pin` como texto, inclusive quando começar com zero. Use o PIN recebido ao executar **Solicitar PIN**. A variável `newPassword` é usada na criação de conta e na alteração de senha por PIN.
 
-As listagens paginadas de contas, empresas, planos, cidades e status de contrato exemplificam `registers=10&page=1` e aceitam o parâmetro opcional `search`. Os exemplos de criação, atualização, exclusão e vínculo alteram dados do ambiente selecionado.
+As listagens paginadas de contas, empresas, planos, cidades, status de contrato e gráficos de dashboard exemplificam `registers=10&page=1` e aceitam o parâmetro opcional `search`. Os exemplos de criação, atualização, exclusão e vínculo alteram dados do ambiente selecionado.
 
 As duas listagens de cidades aceitam o filtro opcional `idState`. Para planos e status de contrato, autentique-se com a empresa selecionada.
+
+Use o `id` retornado em `content` na criação do gráfico como `idDashboardChart` para atualizá-lo ou excluí-lo. Limpar o cache afeta o ambiente selecionado.
 
 ## Endpoints
 
@@ -63,9 +66,15 @@ As duas listagens de cidades aceitam o filtro opcional `idState`. Para planos e 
 | `POST` | `/v1/dashboard/{idDashboard}` | [Consultar dados do dashboard do usuário](http/dashboard.http) | `basic` |
 | `GET` | `/v1/profile` | [Obter todos os perfis](http/profile.http) | `company_management` |
 | `GET` | `/v1/version` | [Obter versão da API](http/version.http) | Pública |
-| `GET` | `/v1/plan` | [Listar planos com paginação](http/plan.http) | Token válido |
-| `GET` | `/v1/plan/all` | [Obter todos os planos](http/plan.http) | Token válido |
-| `GET` | `/v1/city` | [Listar cidades com paginação](http/city.http) | Token válido |
-| `GET` | `/v1/city/all` | [Obter todas as cidades](http/city.http) | Token válido |
-| `GET` | `/v1/contractstatus` | [Listar status de contrato com paginação](http/contractstatus.http) | Token válido |
-| `GET` | `/v1/contractstatus/all` | [Obter todos os status de contrato](http/contractstatus.http) | Token válido |
+| `GET` | `/v1/plan` | [Listar planos com paginação](http/plan.http) | `plan_management` |
+| `GET` | `/v1/plan/all` | [Obter todos os planos](http/plan.http) | `plan_management` |
+| `GET` | `/v1/city` | [Listar cidades com paginação](http/city.http) | `basic` |
+| `GET` | `/v1/city/all` | [Obter todas as cidades](http/city.http) | `basic` |
+| `GET` | `/v1/contractstatus` | [Listar status de contrato com paginação](http/contractstatus.http) | `basic` |
+| `GET` | `/v1/contractstatus/all` | [Obter todos os status de contrato](http/contractstatus.http) | `basic` |
+| `GET` | `/v1/dashboardchart` | [Listar gráficos de dashboard com paginação](http/dashboardchart.http) | `main_dashboard` |
+| `GET` | `/v1/dashboardchart/all` | [Obter todos os gráficos de dashboard](http/dashboardchart.http) | `main_dashboard` |
+| `POST` | `/v1/dashboardchart` | [Criar gráfico de dashboard](http/dashboardchart.http) | `dashboard_chart_management` |
+| `PUT` | `/v1/dashboardchart` | [Atualizar gráfico de dashboard](http/dashboardchart.http) | `dashboard_chart_management` |
+| `DELETE` | `/v1/dashboardchart/{idDashboardChart}` | [Excluir gráfico de dashboard](http/dashboardchart.http) | `dashboard_chart_management` |
+| `GET` | `/v1/cache/clear` | [Limpar cache da API](http/cache.http) | Pública |

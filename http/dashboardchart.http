@@ -1,0 +1,43 @@
+### Listar gráficos de dashboard com paginação
+GET {{baseUrl}}/v1/dashboardchart?registers=10&page=1
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+### Obter todos os gráficos de dashboard
+GET {{baseUrl}}/v1/dashboardchart/all
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+### Criar gráfico de dashboard
+POST {{baseUrl}}/v1/dashboardchart
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+{
+  "name": "Indicador de teste",
+  "query": "SELECT 'value' AS name, 1 AS value",
+  "data": {
+    "format": "indicator",
+    "title": "Indicador de teste"
+  }
+}
+
+### Atualizar gráfico de dashboard
+PUT {{baseUrl}}/v1/dashboardchart
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+{
+  "id": "{{idDashboardChart}}",
+  "name": "Indicador de teste atualizado"
+}
+
+### Excluir gráfico de dashboard
+DELETE {{baseUrl}}/v1/dashboardchart/{{idDashboardChart}}
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
