@@ -35,6 +35,8 @@ As duas listagens de cidades aceitam o filtro opcional `idState`. Para planos e 
 
 Use o `id` retornado em `content` na criação do gráfico como `idDashboardChart` para atualizá-lo ou excluí-lo. Limpar o cache afeta o ambiente selecionado.
 
+A API declara duas operações em `GET /v1/dashboard`. A listagem do usuário exige `basic` e a listagem da empresa exige `main_dashboard`. Como os métodos têm o mesmo caminho e verbo, há uma colisão de roteamento na API.
+
 ## Endpoints
 
 | Método | Caminho | Operação | Permissão |
@@ -63,6 +65,8 @@ Use o `id` retornado em `content` na criação do gráfico como `idDashboardChar
 | `PUT` | `/v1/company` | [Atualizar empresa](http/company.http) | `company_management` |
 | `DELETE` | `/v1/company/{idCompany}` | [Excluir empresa](http/company.http) | `basic` |
 | `GET` | `/v1/dashboard` | [Obter dashboards do usuário](http/dashboard.http) | `basic` |
+| `GET` | `/v1/dashboard` | [Listar dashboards da empresa (rota em colisão)](http/dashboard.http) | `main_dashboard` |
+| `POST` | `/v1/dashboard` | [Criar dashboard](http/dashboard.http) | `main_dashboard` |
 | `POST` | `/v1/dashboard/{idDashboard}` | [Consultar dados do dashboard do usuário](http/dashboard.http) | `basic` |
 | `GET` | `/v1/profile` | [Obter todos os perfis](http/profile.http) | `company_management` |
 | `GET` | `/v1/version` | [Obter versão da API](http/version.http) | Pública |

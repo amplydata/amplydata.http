@@ -4,6 +4,8 @@ Accept: application/json
 Content-Type: application/json
 token: {{token}}
 
+# A API também declara a listagem de dashboards da empresa neste mesmo GET, com main_dashboard.
+
 ### Consultar dados do dashboard do usuário
 POST {{baseUrl}}/v1/dashboard/main
 Accept: application/json
@@ -29,3 +31,21 @@ token: {{token}}
     }
   ]
 }
+
+### Criar dashboard
+POST {{baseUrl}}/v1/dashboard
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+{
+  "name": "Dashboard de teste",
+  "description": "Dashboard criado pelo cliente HTTP",
+  "filters": []
+}
+
+### Obter todos os dashboards da empresa
+GET {{baseUrl}}/v1/dashboard/all
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
