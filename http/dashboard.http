@@ -39,9 +39,11 @@ Content-Type: application/json
 token: {{token}}
 
 {
-  "name": "Dashboard de teste",
-  "description": "Dashboard criado pelo cliente HTTP",
-  "filters": []
+  "name": "b2c",
+  "description": "B2C",
+  "filters": [
+
+  ]
 }
 
 ### Obter todos os dashboards da empresa

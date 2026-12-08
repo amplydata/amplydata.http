@@ -49,6 +49,9 @@ token: {{token}}
   "name": "Meu nome atualizado"
 }
 
+
+/// lista de todos os charts dashs por usuário ???
+
 ### Vincular dashboard à conta
 POST {{baseUrl}}/v1/account/dashboard/add
 Accept: application/json
@@ -57,7 +60,10 @@ token: {{token}}
 
 {
   "idAccount": "{{idAccount}}",
-  "idDashboard": "{{idDashboard}}"
+  "idDashboard": "{{idDashboard}}",
+  "idDashboardChart": "{{idDashboard}}",  ????
+  "chartPosition" ???
+  "dashPosition" ???
 }
 
 ### Remover dashboard da conta
@@ -68,7 +74,8 @@ token: {{token}}
 
 {
   "idAccount": "{{idAccount}}",
-  "idDashboard": "{{idDashboard}}"
+  "idDashboard": "{{idDashboard}}",
+  "idDashboardChart": "{{idDashboardChart}}"
 }
 
 ### Vincular perfil à conta na empresa
