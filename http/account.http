@@ -49,7 +49,7 @@ token: {{token}}
   "name": "Meu nome atualizado"
 }
 
-### Atualizar minha conta
+### Dashboard por Gráfico por Usuário
 GET {{baseUrl}}/v1/dashboardchartaccount/all
 Accept: application/json
 Content-Type: application/json
