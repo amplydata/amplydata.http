@@ -61,9 +61,9 @@ token: {{token}}
 {
   "idAccount": "{{idAccount}}",
   "idDashboard": "{{idDashboard}}",
-  "idDashboardChart": "{{idDashboard}}",  ????
-  "chartPosition" ???
-  "dashPosition" ???
+  "idDashboardChart": "{{idDashboard}}",
+  "chartPosition": 1,
+  "dashboardPosition": 1
 }
 
 ### Remover dashboard da conta
