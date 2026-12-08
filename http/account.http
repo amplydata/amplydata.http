@@ -49,8 +49,11 @@ token: {{token}}
   "name": "Meu nome atualizado"
 }
 
-
-/// lista de todos os charts dashs por usuário ???
+### Atualizar minha conta
+GET {{baseUrl}}/v1/dashboardchartaccount/all
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
 
 ### Vincular dashboard à conta
 POST {{baseUrl}}/v1/account/dashboard/add
