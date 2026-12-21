@@ -1,0 +1,32 @@
+### Listar categorias
+GET {{baseUrl}}/v1/category
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+### Criar categoria
+POST {{baseUrl}}/v1/category
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+{
+  "name": "Categoria de teste"
+}
+
+### Atualizar categoria
+PUT {{baseUrl}}/v1/category
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+{
+  "id": "{{idCategory}}",
+  "name": "Categoria de teste atualizada"
+}
+
+### Excluir categoria
+DELETE {{baseUrl}}/v1/category/{{idCategory}}
+Accept: application/json
+Content-Type: application/json
+token: {{token}}

@@ -1,0 +1,5 @@
+### Listar parâmetros
+GET {{baseUrl}}/v1/parameter
+Accept: application/json
+Content-Type: application/json
+token: {{token}}

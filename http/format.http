@@ -1,0 +1,5 @@
+### Listar formatos de gráficos
+GET {{baseUrl}}/v1/format
+Accept: application/json
+Content-Type: application/json
+token: {{token}}

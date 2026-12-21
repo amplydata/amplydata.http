@@ -14,7 +14,8 @@ Configure o ambiente em `http/http-client.private.env.json`, que é ignorado pel
     "password": "senha-de-login",
     "idAccount": "id-da-conta",
     "idCompany": "id-da-empresa",
-    "idDashboard": "main",
+    "idDashboard": "id-do-dashboard",
+    "idCategory": "id-da-categoria",
     "idDashboardChart": "id-do-grafico",
     "idProfile": 1,
     "accountEmail": "conta-de-teste@example.com",
@@ -35,7 +36,7 @@ As duas listagens de cidades aceitam o filtro opcional `idState`. Para planos e 
 
 Use o `id` retornado em `content` na criação do gráfico como `idDashboardChart` para atualizá-lo ou excluí-lo. Limpar o cache afeta o ambiente selecionado.
 
-A API declara duas operações em `GET /v1/dashboard`. A listagem do usuário exige `basic` e a listagem da empresa exige `main_dashboard`. Como os métodos têm o mesmo caminho e verbo, há uma colisão de roteamento na API.
+Na consulta de dados, `POST /v1/dashboard/{name}` recebe o nome do dashboard. Use o ID retornado pela listagem da empresa para atualizar, excluir ou vincular gráficos.
 
 ## Endpoints
 
@@ -52,8 +53,8 @@ A API declara duas operações em `GET /v1/dashboard`. A listagem do usuário ex
 | `POST` | `/v1/account` | [Criar conta](http/account.http) | `account_management` |
 | `PUT` | `/v1/account` | [Atualizar conta](http/account.http) | `account_management` |
 | `PUT` | `/v1/account/updatemyaccount` | [Atualizar minha conta](http/account.http) | `basic` |
-| `POST` | `/v1/account/dashboard/add` | [Vincular dashboard à conta](http/account.http) | `account_management` |
-| `POST` | `/v1/account/dashboard/remove` | [Remover dashboard da conta](http/account.http) | `account_management` |
+| `POST` | `/v1/account/dashboardchart/add` | [Vincular gráfico de dashboard à conta](http/account.http) | `account_management` |
+| `POST` | `/v1/account/dashboardchart/remove` | [Remover gráfico de dashboard da conta](http/account.http) | `account_management` |
 | `POST` | `/v1/account/profile/add` | [Vincular perfil à conta na empresa](http/account.http) | `account_management` |
 | `POST` | `/v1/account/profile/remove` | [Remover perfil da conta na empresa](http/account.http) | `account_management` |
 | `DELETE` | `/v1/account/{idAccount}` | [Excluir conta](http/account.http) | `account_management` |
@@ -65,9 +66,9 @@ A API declara duas operações em `GET /v1/dashboard`. A listagem do usuário ex
 | `PUT` | `/v1/company` | [Atualizar empresa](http/company.http) | `company_management` |
 | `DELETE` | `/v1/company/{idCompany}` | [Excluir empresa](http/company.http) | `basic` |
 | `GET` | `/v1/dashboard` | [Obter dashboards do usuário](http/dashboard.http) | `basic` |
-| `GET` | `/v1/dashboard` | [Listar dashboards da empresa (rota em colisão)](http/dashboard.http) | `main_dashboard` |
+| `GET` | `/v1/dashboard/all` | [Obter todos os dashboards da empresa](http/dashboard.http) | `main_dashboard` |
 | `POST` | `/v1/dashboard` | [Criar dashboard](http/dashboard.http) | `main_dashboard` |
-| `POST` | `/v1/dashboard/{idDashboard}` | [Consultar dados do dashboard do usuário](http/dashboard.http) | `basic` |
+| `POST` | `/v1/dashboard/{name}` | [Consultar dados do dashboard do usuário](http/dashboard.http) | `basic` |
 | `GET` | `/v1/profile` | [Obter todos os perfis](http/profile.http) | `company_management` |
 | `GET` | `/v1/version` | [Obter versão da API](http/version.http) | Pública |
 | `GET` | `/v1/plan` | [Listar planos com paginação](http/plan.http) | `plan_management` |
@@ -82,3 +83,15 @@ A API declara duas operações em `GET /v1/dashboard`. A listagem do usuário ex
 | `PUT` | `/v1/dashboardchart` | [Atualizar gráfico de dashboard](http/dashboardchart.http) | `dashboard_chart_management` |
 | `DELETE` | `/v1/dashboardchart/{idDashboardChart}` | [Excluir gráfico de dashboard](http/dashboardchart.http) | `dashboard_chart_management` |
 | `GET` | `/v1/cache/clear` | [Limpar cache da API](http/cache.http) | Pública |
+| `PUT` | `/v1/dashboard` | [Atualizar dashboard](http/dashboard.http) | `main_dashboard` |
+| `DELETE` | `/v1/dashboard/{idDashboard}` | [Excluir dashboard](http/dashboard.http) | `main_dashboard` |
+| `GET` | `/v1/dashboardchart/{idCategory}/all` | [Listar gráficos por categoria](http/dashboardchart.http) | `main_dashboard` |
+| `GET` | `/v1/dashboardchartaccount/all` | [Listar vínculos de gráficos com contas](http/account.http) | `dashboard_chart_management` |
+| `GET` | `/v1/date/monthyear` | [Listar meses e anos](http/date.http) | Pública |
+| `GET` | `/v1/category` | [Listar categorias](http/category.http) | `dashboard_chart_management` |
+| `POST` | `/v1/category` | [Criar categoria](http/category.http) | `dashboard_chart_management` |
+| `PUT` | `/v1/category` | [Atualizar categoria](http/category.http) | `dashboard_chart_management` |
+| `DELETE` | `/v1/category/{idCategory}` | [Excluir categoria](http/category.http) | `dashboard_chart_management` |
+| `GET` | `/v1/format` | [Listar formatos de gráficos](http/format.http) | `dashboard_chart_management` |
+| `GET` | `/v1/filter` | [Listar filtros](http/filter.http) | `dashboard_chart_management` |
+| `GET` | `/v1/parameter` | [Listar parâmetros](http/parameter.http) | `dashboard_chart_management` |

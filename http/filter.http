@@ -1,0 +1,5 @@
+### Listar filtros
+GET {{baseUrl}}/v1/filter
+Accept: application/json
+Content-Type: application/json
+token: {{token}}

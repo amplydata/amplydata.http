@@ -49,14 +49,14 @@ token: {{token}}
   "name": "Meu nome atualizado"
 }
 
-### Dashboard por Gráfico por Usuário
+### Listar vínculos de gráficos com contas
 GET {{baseUrl}}/v1/dashboardchartaccount/all
 Accept: application/json
 Content-Type: application/json
 token: {{token}}
 
-### Vincular dashboard à conta
-POST {{baseUrl}}/v1/account/dashboard/add
+### Vincular gráfico de dashboard à conta
+POST {{baseUrl}}/v1/account/dashboardchart/add
 Accept: application/json
 Content-Type: application/json
 token: {{token}}
@@ -64,13 +64,13 @@ token: {{token}}
 {
   "idAccount": "{{idAccount}}",
   "idDashboard": "{{idDashboard}}",
-  "idDashboardChart": "{{idDashboard}}",
+  "idDashboardChart": "{{idDashboardChart}}",
   "chartPosition": 1,
   "dashboardPosition": 1
 }
 
-### Remover dashboard da conta
-POST {{baseUrl}}/v1/account/dashboard/remove
+### Remover gráfico de dashboard da conta
+POST {{baseUrl}}/v1/account/dashboardchart/remove
 Accept: application/json
 Content-Type: application/json
 token: {{token}}
@@ -78,7 +78,7 @@ token: {{token}}
 {
   "idAccount": "{{idAccount}}",
   "idDashboard": "{{idDashboard}}",
-  "idDashboardChart": "{{idDashboardChart}}"
+  "idChart": "{{idDashboardChart}}"
 }
 
 ### Vincular perfil à conta na empresa
