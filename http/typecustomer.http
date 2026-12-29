@@ -1,0 +1,5 @@
+### Obter todos os tipos de cliente da empresa
+GET {{baseUrl}}/v1/typecustomer/all
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
