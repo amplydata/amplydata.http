@@ -11,7 +11,7 @@ Content-Type: application/json
 token: {{token}}
 
 {
-  "name": "Categoria de teste"
+  "name": "Operacional"
 }
 
 ### Atualizar categoria
@@ -21,12 +21,12 @@ Content-Type: application/json
 token: {{token}}
 
 {
-  "id": "{{idCategory}}",
-  "name": "Categoria de teste atualizada"
+  "id": "5tstcnjcq0l3u1kafn4m8j",
+  "name": "Operacional"
 }
 
 ### Excluir categoria
-DELETE {{baseUrl}}/v1/category/{{idCategory}}
+DELETE {{baseUrl}}/v1/category/41ttaufhtn5851kacu5ji3
 Accept: application/json
 Content-Type: application/json
 token: {{token}}

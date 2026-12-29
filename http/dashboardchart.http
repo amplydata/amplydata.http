@@ -11,7 +11,7 @@ Content-Type: application/json
 token: {{token}}
 
 ### Listar gráficos por categoria
-GET {{baseUrl}}/v1/dashboardchart/{{idCategory}}/all
+GET {{baseUrl}}/v1/dashboardchart/6488593b0cde3c25463436/all
 Accept: application/json
 Content-Type: application/json
 token: {{token}}
@@ -47,3 +47,14 @@ DELETE {{baseUrl}}/v1/dashboardchart/{{idDashboardChart}}
 Accept: application/json
 Content-Type: application/json
 token: {{token}}
+
+### Mover gráfico da conta para outra posição
+POST {{baseUrl}}/v1/dashboardchartaccount/move
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+{
+  "id": "4kigsd0d9d99m1k9rr55g3",
+  "position": 13
+}
