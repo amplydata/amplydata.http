@@ -1,0 +1,5 @@
+### Obter todos os motivos de status da empresa
+GET {{baseUrl}}/v1/statusreason/all
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
