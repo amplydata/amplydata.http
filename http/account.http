@@ -92,6 +92,21 @@ token: {{token}}
   "idDashboard": "{{idDashboard}}"
 }
 
+### Remover gráficos do dashboard da conta
+POST {{baseUrl}}/v1/account/dashboardchart/removecharts
+Accept: application/json
+Content-Type: application/json
+token: {{token}}
+
+{
+  "idAccount": "{{idAccount}}",
+  "idDashboard": "{{idDashboard}}",
+  "idsChart": [
+    "id1",
+    "id2"
+  ]
+}
+
 ### Vincular perfil à conta na empresa
 POST {{baseUrl}}/v1/account/profile/add
 Accept: application/json
